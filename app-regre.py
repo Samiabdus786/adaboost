@@ -51,7 +51,10 @@ def train_or_load_model(X_train, y_train):
     os.makedirs("models", exist_ok=True)
 
     if os.path.exists(MODEL_PATH):
-        return joblib.load(MODEL_PATH)
+        try:
+            return joblib.load(MODEL_PATH)
+        except Exception:
+            os.remove(MODEL_PATH)
 
     params = {
         "n_estimators": [50, 100, 150],
